@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  qualita:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v6
+
+      - name: Installa uv
+        uses: astral-sh/setup-uv@v10
+
+      - name: Installa Python e le dipendenze
+        run: uv sync --locked
+
+      - name: Ruff - controllo
+        run: uv run ruff check
+
+      - name: Ruff - formattazione
+        run: uv run ruff format --check
+
+      - name: Pyright
+        run: uv run pyright
+
+      - name: Test
+        run: uv run pytest
